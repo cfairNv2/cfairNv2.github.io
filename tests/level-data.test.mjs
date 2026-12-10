@@ -38,17 +38,20 @@ test("invalid files, missing tiles, truncated entities and trailing bytes fail",
 
 const request = (path = "/level-data?l=452053", options) => new Request(`https://lookup.example${path}`, options);
 
-test("only valid six-digit queries reach the original storage URL", async () => {
+test("four-, five-, and six-digit IDs reach storage without padding", async () => {
   const urls = [];
   const dependencies = { fetch: async (url) => { urls.push(url); return new Response(example); } };
-  for (const id of ["", "12345", "1234567", "abcdef", "../foo"]) {
+  for (const id of ["", "123", "1234567", "abcdef", "../foo"]) {
     assert.equal((await handleRequest(request(`/level-data?l=${id}`), {}, {}, dependencies)).status, 400);
   }
-  const response = await handleRequest(request(), {}, {}, dependencies);
-  assert.equal(response.status, 200);
-  assert.match(await response.text(), /^%signatural#/);
-  assert.deepEqual(urls, ["https://s3.amazonaws.com/bucket.thewayoftheninja.org/452053.txt"]);
-  assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://cfairnv2.github.io");
+  const ids = ["1064", "10001", "452053"];
+  for (const id of ids) {
+    const response = await handleRequest(request(`/level-data?l=${id}`), {}, {}, dependencies);
+    assert.equal(response.status, 200);
+    assert.match(await response.text(), /^%signatural#/);
+    assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://cfairnv2.github.io");
+  }
+  assert.deepEqual(urls, ids.map((id) => `https://s3.amazonaws.com/bucket.thewayoftheninja.org/${id}.txt`));
 });
 
 test("leading zeroes are retained in original storage requests", async () => {

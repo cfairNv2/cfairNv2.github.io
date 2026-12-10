@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#aaaaaa">
   <meta name="robots" content="noindex">
   <title>Level Data — Nv2 Leaderboards</title>
-  <link rel="stylesheet" href="/nv2-metanet-records/styles.css?v=20261109-gray-copy">
+  <link rel="stylesheet" href="/nv2-metanet-records/styles.css?v=20261210-placement-lists">
   <link rel="stylesheet" href="/level-data.css?v=20261124-back">
   <script src="/level-data-config.js?v=20261124" defer></script>
-  <script src="/level-data.js?v=20261124-return" defer></script>
+  <script src="/level-data.js?v=20261210-level-id" defer></script>
 </head>
 <body data-page="level-data">
   <div class="page-shell">
@@ -20,9 +20,9 @@
       <a class="level-data-back" href="/userlevel">Back</a>
       <h2>Level Data</h2>
       <form id="level-data-form" class="player-search level-data-form">
-        <label class="visually-hidden" for="level-id-input">6-digit level number</label>
+        <label class="visually-hidden" for="level-id-input">Level ID</label>
         <div class="player-search-box">
-          <input id="level-id-input" name="level" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="6-digit level number" autocomplete="off" spellcheck="false" required aria-describedby="level-lookup-status">
+          <input id="level-id-input" name="level" type="text" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" placeholder="Level ID" autocomplete="off" spellcheck="false" required aria-describedby="level-lookup-status">
           <button id="level-data-enter" type="submit">Enter</button>
         </div>
         <p id="level-lookup-status" class="player-search-status" role="status" aria-live="polite"></p>

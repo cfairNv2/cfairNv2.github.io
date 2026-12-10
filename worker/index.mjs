@@ -77,7 +77,7 @@ export async function handleRequest(request, env = {}, ctx = {}, dependencies = 
   const url = new URL(request.url);
   if (url.pathname !== "/level-data") return reply("Not found.", 404);
   const levelId = url.searchParams.get("l");
-  if (!/^[0-9]{6}$/.test(levelId || "")) return reply("Enter exactly 6 digits.", 400);
+  if (!/^[0-9]{4,6}$/.test(levelId || "")) return reply("Enter a 4- to 6-digit level ID.", 400);
   // Canonical cache keys and a fixed upstream prevent arbitrary URL proxying.
   const cacheKey = new Request(`${url.origin}/level-data?l=${levelId}`);
   const cache = dependencies.cache ?? globalThis.caches?.default;

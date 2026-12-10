@@ -7,8 +7,8 @@ HTML entry points for the short page addresses. App, styling, images and updated
 ## Level Data
 
 The User levels search area links to `/userlevel/level-data/`. The standalone
-page accepts exactly six digits and displays a read-only N v2 import string
-with a copy button. It is not linked from Home or the Metanet section.
+page accepts four- to six-digit level IDs as entered and displays a read-only
+N v2 import string with a copy button. It is not linked from Home or the Metanet section.
 The URL is public; limiting navigation links is not access control.
 
 `level-data-link.js` adds the link and follows the shared app's route changes.
@@ -21,7 +21,7 @@ palette, font, white text box and copy-button styles come from the shared site.
 The standalone page does not load leaderboard data.
 
 The Cloudflare Worker in `worker/index.mjs` retrieves one original game file
-from `https://s3.amazonaws.com/bucket.thewayoftheninja.org/<six digits>.txt`.
+from `https://s3.amazonaws.com/bucket.thewayoftheninja.org/<level ID>.txt`.
 It decodes base64 and zlib, reads the Flash UTF-8 title, validates the tile and
 entity records, and writes N v2's low-hex-digit-first `%title#map#` format.
 Title `#` characters become fullwidth `＃` so the two import delimiters remain

@@ -27,6 +27,7 @@
   const copy = document.getElementById("copy-level-data");
   const copyStatus = document.getElementById("level-copy-status");
   const copyIcon = copy.innerHTML;
+  const invalidLevelIdMessage = "Enter a 4- to 6-digit level ID.";
   let activeRequest;
   let copyTimer;
 
@@ -52,16 +53,16 @@
     resetCopy();
   });
   input.addEventListener("invalid", () => {
-    input.setCustomValidity("Enter exactly 6 digits.");
+    input.setCustomValidity(invalidLevelIdMessage);
     input.setAttribute("aria-invalid", "true");
-    status.textContent = "Enter exactly 6 digits.";
+    status.textContent = invalidLevelIdMessage;
   });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const levelId = input.value;
-    if (!/^[0-9]{6}$/.test(levelId)) {
-      status.textContent = "Enter exactly 6 digits.";
+    if (!/^[0-9]{4,6}$/.test(levelId)) {
+      status.textContent = invalidLevelIdMessage;
       input.setAttribute("aria-invalid", "true");
       input.focus();
       return;
